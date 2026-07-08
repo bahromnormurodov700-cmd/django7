@@ -2,6 +2,9 @@ from asyncio.windows_events import NULL
 
 from django.db import models
 
+from account.models import CustomUser
+
+
 # Create your models here.
 
 class Book(models.Model):
@@ -51,6 +54,7 @@ class Car(models.Model):
     image=models.ImageField(upload_to='car/',blank=True,null=True)   # Black, White
     price = models.DecimalField(max_digits=12, decimal_places=2)
     mileage = models.PositiveIntegerField()
+    likes = models.ManyToManyField(CustomUser, related_name="liked_news", blank=True)
 
 
     def __str__(self):

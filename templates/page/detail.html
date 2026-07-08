@@ -1,10 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#f4f7fb;
+        }
+
+        .container{
+            width:90%;
+            max-width:1100px;
+            margin:50px auto;
+        }
+
+        .back{
+            display:inline-block;
+            text-decoration:none;
+            color:#2563eb;
+            margin-bottom:25px;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .back:hover{
+            color:#1d4ed8;
+        }
+
+        .card{
+            background:#fff;
+            border-radius:20px;
+            overflow:hidden;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            box-shadow:0 15px 35px rgba(0,0,0,.08);
+        }
+
+        .image{
+            background:linear-gradient(135deg,#2563eb,#06b6d4);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:500px;
+        }
+
+        .image img{
+            width:80%;
+            max-height:420px;
+            object-fit:contain;
+        }
+
+        .placeholder{
+            font-size:140px;
+            color:white;
+        }
+
+        .info{
+            padding:45px;
+        }
+
+        .category{
+            display:inline-block;
+            background:#dbeafe;
+            color:#2563eb;
+            padding:8px 16px;
+            border-radius:30px;
+            font-size:14px;
+            font-weight:600;
+            margin-bottom:20px;
+        }
+
+        h1{
+            font-size:38px;
+            color:#1e293b;
+            margin-bottom:20px;
+        }
+
+        .price{
+            font-size:34px;
+            color:#16a34a;
+            font-weight:700;
+            margin-bottom:25px;
+        }
+
+        .description{
+            color:#64748b;
+            line-height:1.8;
+            font-size:17px;
+            margin-bottom:35px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:15px 35px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:12px;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+            transform:translateY(-3px);
+            box-shadow:0 10px 20px rgba(37,99,235,.35);
+        }
+
+        @media(max-width:850px){
+
+            .card{
+                grid-template-columns:1fr;
+            }
+
+            .image{
+                min-height:320px;
+            }
+
+            h1{
+                font-size:30px;
+            }
+
+            .price{
+                font-size:28px;
+            }
+
+            .info{
+                padding:30px;
+            }
+        }
+    </style>
+
 </head>
 <body>
-$END$
+
+<div class="container">
+
+    <a href="{% url 'product_list' %}" class="back">← Orqaga qaytish</a>
+
+    <div class="card">
+
+        <div class="image">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="placeholder">📦</div>
+            {% endif %}
+
+        </div>
+
+        <div class="info">
+
+            <span class="category">
+                {{ product.category.name }}
+            </span>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="price">
+                ${{ product.price }}
+            </div>
+
+            <p class="description">
+                {{ product.description }}
+            </p>
+
+            <a href="{% url 'car-list' %}" class="btn">
+                Barcha mahsulotlar
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
 </body>
 </html>

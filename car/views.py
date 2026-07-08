@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from car.Forms import CarForm
 from .models import Car
 # from .forms import CarForm
@@ -18,3 +18,13 @@ def create_car(request):
     else:
         form = CarForm()
     return render(request, 'page/create.html', {'form': form})
+
+
+def car_detail(request, pk):
+    car = get_object_or_404(Car, pk=pk)
+
+    context = {
+        "car": car,
+    }
+
+    return render(request, "page/detail.html", context)

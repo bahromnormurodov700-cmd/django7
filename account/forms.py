@@ -26,3 +26,8 @@ class RegistrationForm(forms.ModelForm):
 class LoginForm(forms.Form):
     username = forms.CharField(max_length=150)
     password = forms.CharField(max_length=150)
+
+class ResetPasswordForm(forms.Form):
+    username=forms.CharField(max_length=150)
+    email=forms.EmailField()
+

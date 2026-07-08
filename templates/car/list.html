@@ -3,137 +3,178 @@
 {% block content %}
 
 <style>
-    body{
-        margin: 0;
-        padding: 0;
-        background: #0b1220;
-        font-family: Arial, sans-serif;
-        color: white;
-    }
 
-    .container{
-        width: 90%;
-        max-width: 1200px;
-        margin: 50px auto;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-    .title{
-        text-align: center;
-        font-size: 42px;
-        margin-bottom: 40px;
-        font-weight: bold;
-        color: #38bdf8;
-    }
+body{
+    background:#0b1220;
+}
 
-    .news-grid{
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 25px;
-    }
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:40px auto;
+}
 
-    .card{
-        background: #111827;
-        border-radius: 16px;
-        overflow: hidden;
-        border: 1px solid #1f2937;
-        transition: 0.3s;
-    }
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
 
-    .card:hover{
-        transform: translateY(-6px);
-        border-color: #38bdf8;
-    }
+.title{
+    font-size:42px;
+    color:#38bdf8;
+    font-weight:bold;
+}
 
-    .card-header{
-        height: 160px;
-        background: linear-gradient(135deg, #38bdf8, #6366f1);
-    }
+.create-btn{
+    text-decoration:none;
+    background:#22c55e;
+    color:white;
+    padding:12px 22px;
+    border-radius:10px;
+    transition:.3s;
+    font-weight:bold;
+}
 
-    .card-body{
-        padding: 18px;
-    }
+.create-btn:hover{
+    background:#16a34a;
+}
 
-    .card-id{
-        font-size: 12px;
-        color: #38bdf8;
-        margin-bottom: 10px;
-        display: inline-block;
-    }
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
 
-    .card-title{
-        font-size: 20px;
-        margin-bottom: 10px;
-        font-weight: bold;
-    }
+.card{
+    background:#111827;
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid #1f2937;
+    transition:.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
 
-    .card-text{
-        font-size: 14px;
-        color: #cbd5e1;
-        line-height: 1.6;
-        margin-bottom: 15px;
-    }
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#38bdf8;
+}
 
-    .card-footer{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid #1f2937;
-        padding-top: 12px;
-    }
+.card-header{
+    width:100%;
+    height:230px;
+    background:#1f2937;
+}
 
-    .date{
-        font-size: 12px;
-        color: #9ca3af;
-    }
+.car-image{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
 
-    .btns{
-        display: flex;
-        gap: 8px;
-    }
+.no-image{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:90px;
+}
 
-    .btn{
-        padding: 6px 10px;
-        font-size: 12px;
-        border-radius: 8px;
-        text-decoration: none;
-        color: white;
-        transition: 0.3s;
-    }
+.card-body{
+    padding:20px;
+}
 
-    .edit{
-        background: #3b82f6;
-    }
+.card-id{
+    color:#38bdf8;
+    font-size:13px;
+}
 
-    .delete{
-        background: #ef4444;
-    }
+.card-title{
+    margin-top:10px;
+    font-size:24px;
+    color:white;
+    font-weight:bold;
+}
 
-    .btn:hover{
-        opacity: 0.8;
-    }
+.card-text{
+    margin-top:18px;
+    color:#d1d5db;
+    line-height:1.9;
+}
 
+.card-footer{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid #374151;
+    padding-top:15px;
+}
 
+.date{
+    color:#9ca3af;
+    font-size:14px;
+}
 
+.btns{
+    display:flex;
+    gap:10px;
+}
 
+.btn{
+    text-decoration:none;
+    color:white;
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:13px;
+    transition:.3s;
+}
 
+.btn:hover{
+    opacity:.85;
+}
 
+.detail{
+    background:#10b981;
+}
 
+.edit{
+    background:#3b82f6;
+}
 
+.delete{
+    background:#ef4444;
+}
 
-
-
-
-
-
-
-
-
+.empty{
+    color:white;
+    text-align:center;
+    font-size:28px;
+    grid-column:1/-1;
+    padding:60px;
+}
 
 </style>
-<a href="{% url 'create' %}">CAR CREATE</a>
+
 <div class="container">
 
-    <div class="title">CAR SHOWROOM</div>
+    <div class="top">
+        <div class="title">🚗 CAR SHOWROOM</div>
+
+        <!-- FIXED -->
+        <a href="{% url 'car-create' %}" class="create-btn">
+            + Add Car
+        </a>
+    </div>
 
     <div class="news-grid">
 
@@ -141,25 +182,31 @@
 
         <div class="card">
 
-            {% if bahromjon.image %}
-            <img src="{{ bahromjon.image.url }}" alt="Bu rasm" width="380" height="390">
-            {% endif %}
+            <div class="card-header">
 
-            <div class="card-header"></div>
+                {% if bahromjon.image %}
+                    <img src="{{ bahromjon.image.url }}" class="car-image" alt="{{ bahromjon.brand }}">
+                {% else %}
+                    <div class="no-image">🚘</div>
+                {% endif %}
+
+            </div>
 
             <div class="card-body">
 
-                <span class="card-id">#{{ bahromjon.id }}</span>
+                <span class="card-id">
+                    #{{ bahromjon.id }}
+                </span>
 
                 <div class="card-title">
                     {{ bahromjon.brand }} {{ bahromjon.model }}
                 </div>
 
                 <div class="card-text">
-                    <strong>Price:</strong> {{ bahromjon.price }} <br>
-                    <strong>Year:</strong> {{ bahromjon.year }} <br>
-                    <strong>Color:</strong> {{ bahromjon.color }} <br>
-                    <strong>Mileage:</strong> {{ bahromjon.mileage }}
+                    <strong>💰 Price:</strong> {{ bahromjon.price }} <br>
+                    <strong>📅 Year:</strong> {{ bahromjon.year }} <br>
+                    <strong>🎨 Color:</strong> {{ bahromjon.color }} <br>
+                    <strong>🛣 Mileage:</strong> {{ bahromjon.mileage }}
                 </div>
 
                 <div class="card-footer">
@@ -169,8 +216,20 @@
                     </span>
 
                     <div class="btns">
-                        <a href="{% url 'update' bahromjon.pk %}" class="btn edit">Edit</a>
-                        <a href="{% url 'delete' bahromjon.pk %}" class="btn delete">Delete</a>
+
+                        <!-- FIXED DETAIL -->
+                        <a href="{% url 'car-detail' bahromjon.pk %}" class="btn detail">
+                            Detail
+                        </a>
+
+                        <a href="{% url 'update' bahromjon.pk %}" class="btn edit">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete' bahromjon.pk %}" class="btn delete">
+                            Delete
+                        </a>
+
                     </div>
 
                 </div>
@@ -180,9 +239,11 @@
         </div>
 
         {% empty %}
-            <h3 style="text-align:center; width:100%; color:white;">
-                No cars found
-            </h3>
+
+        <div class="empty">
+            🚗 No cars found.
+        </div>
+
         {% endfor %}
 
     </div>

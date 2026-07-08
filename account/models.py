@@ -1,5 +1,9 @@
+from datetime import timedelta, datetime
+
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+
+# from account.utils import create_code
 
 
 # Create your models here.
@@ -24,3 +28,14 @@ class Profile(models.Model):
 from django.db import models
 
 # Create your models here.
+
+
+
+class Code(models.Model):
+    user=models.ForeignKey(CustomUser,on_delete=models.CASCADE,related_name='codes')
+    code=models.CharField(max_length=6,default=create_code)
+    expire_time=models.DateTimeField(default=datetime.now()+timedelta(minutes=2))
+
+
+
+

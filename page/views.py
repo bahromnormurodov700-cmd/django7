@@ -1,6 +1,7 @@
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
-from django.shortcuts import render, redirect
-
+from django.shortcuts import render, redirect, get_object_or_404
+from django.template.defaultfilters import add
 
 from .forms import CarForm
 from .models import Car
@@ -73,5 +74,17 @@ def delete_new(request,pk):
         return redirect('car-list')
     else:
         return render(request,'page/delete.html',{'car':car})
+
+
+@login_required
+def like_new(request,pk):
+    new= get_object_or_404(Car,pk=pk)
+
+    if request.user in new.likes.all():
+        new.likes.add(request.user)
+    else:
+        new.likes,add(request.user)
+
+    return redirect("")
 
 
